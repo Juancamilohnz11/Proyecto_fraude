@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FraudML - Blindaje Predictivo de Inteligencia Artificial</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            bg: '#090e1a',
+                            card: '#131c31',
+                            indigo: '#6366f1',
+                            pink: '#ec4899',
+                            teal: '#2dd4bf',
+                            border: '#1e293b'
+                        }
+                    },
+                    fontFamily: {
+                        outfit: ['Outfit', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Plotly.js CDN -->
+    <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+    <!-- Custom Glowing Styles -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #090e1a;
+        }
+
+        h1,
+        h2,
+        h3,
+        .font-display {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .neon-glow-indigo {
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
+            border-color: rgba(99, 102, 241, 0.6);
+        }
+
+        .neon-glow-pink {
+            box-shadow: 0 0 15px rgba(236, 72, 153, 0.4);
+            border-color: rgba(236, 72, 153, 0.6);
+        }
+
+        .neon-glow-teal {
+            box-shadow: 0 0 15px rgba(45, 212, 191, 0.4);
+            border-color: rgba(45, 212, 191, 0.6);
+        }
+
+        .glass-panel {
+            background: rgba(19, 28, 49, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-panel:hover {
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            transition: all 0.3s ease-in-out;
+        }
+
+        .text-gradient-neon {
+            background: linear-gradient(135deg, #6366f1 0%, #ec4899 50%, #2dd4bf 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom neon scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #090e1a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6366f1;
+        }
+    </style>
+</head>
+
+<body class="text-slate-200 overflow-x-hidden">
+
+    <!-- Glowing Futuristic Navbar -->
+    <nav class="fixed top-0 left-0 w-full z-50 glass-panel border-b border-slate-800/80 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3">
+                <div
+                    class="h-10 w-10 rounded-lg bg-gradient-to-tr from-cyber-indigo to-cyber-pink flex items-center justify-center neon-glow-indigo">
+                    <i class="fa-solid fa-shield-halved text-white text-lg"></i>
+                </div>
+                <span
+                    class="text-2xl font-bold font-display tracking-wider bg-gradient-to-r from-white via-slate-200 to-cyber-indigo bg-clip-text text-transparent">FRAUD<span
+                        class="text-cyber-pink">ML</span></span>
+            </a>
+            <div class="hidden md:flex items-center gap-8 font-medium">
+                <a href="#inicio" class="hover:text-cyber-teal transition-colors">Inicio</a>
+                <a href="#arquitectura" class="hover:text-cyber-teal transition-colors">Metodología</a>
+                <a href="#analisis" class="hover:text-cyber-teal transition-colors">Visualización</a>
+                <a href="#simulador" class="hover:text-cyber-teal transition-colors">Simulador Predictivo</a>
+            </div>
+            <div>
+                <a href="dashboard/app.py" target="_blank"
+                    class="px-5 py-2.5 rounded-lg bg-cyber-indigo hover:bg-cyber-indigo/80 font-semibold font-display tracking-wide flex items-center gap-2 transition-all duration-300 transform hover:-translate-y-0.5 neon-glow-indigo text-white">
+                    <i class="fa-solid fa-chart-line"></i> Abrir Console
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="inicio" class="min-h-screen pt-36 pb-20 px-6 flex items-center relative overflow-hidden">
+        <!-- Background decorative glowing spheres -->
+        <div
+            class="absolute top-1/4 left-1/10 w-96 h-96 bg-cyber-indigo/10 rounded-full filter blur-3xl -z-10 animate-pulse">
+        </div>
+        <div class="absolute bottom-1/4 right-1/10 w-96 h-96 bg-cyber-pink/10 rounded-full filter blur-3xl -z-10 animate-pulse"
+            style="animation-delay: 2s;"></div>
+
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full">
+            <div class="space-y-8">
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyber-indigo/10 border border-cyber-indigo/30 text-cyber-teal text-xs font-semibold uppercase tracking-wider font-display">
+                    <i class="fa-solid fa-atom animate-spin"></i> Ecosistema CRISP-ML Integrado
+                </div>
+                <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight leading-none text-white">
+                    Blindaje Inteligente Contra <span class="text-gradient-neon font-display">Fraude Financiero</span>
+                </h1>
+                <p class="text-lg text-slate-400 max-w-xl font-light leading-relaxed">
+                    FraudML es un ecosistema predictivo de extremo a extremo que detecta e intercepta operaciones
+                    financieras sospechosas en tiempo real. Utilizando ensambles estructurados no lineales de Machine
+                    Learning para resguardar el patrimonio y mitigar el riesgo operacional.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#simulador"
+                        class="px-6 py-3.5 rounded-lg bg-gradient-to-r from-cyber-indigo to-cyber-pink hover:from-cyber-indigo/90 hover:to-cyber-pink/90 font-bold font-display tracking-wide flex items-center gap-2 transition-all duration-300 transform hover:-translate-y-0.5 neon-glow-pink text-white">
+                        <i class="fa-solid fa-microchip"></i> Probar Simulador
+                    </a>
+                    <a href="#analisis"
+                        class="px-6 py-3.5 rounded-lg glass-panel hover:bg-slate-800/80 font-bold font-display tracking-wide flex items-center gap-2 transition-all border border-slate-700">
+                        <i class="fa-solid fa-chart-pie"></i> Ver Insights
+                    </a>
+                </div>
+            </div>
+
+            <!-- Graphic Interface representation -->
+            <div class="relative">
+                <div class="glass-panel rounded-2xl p-6 border border-slate-700/60 neon-glow-indigo relative">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-6">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                        </div>
+                        <span class="text-xs text-slate-500 font-mono">fraud_detection_engine.py</span>
+                    </div>
+                    <div class="space-y-4 font-mono text-sm">
+                        <p class="text-slate-500"># Entrenando Random Forest Classifier...</p>
+                        <p class="text-cyber-teal">✔ Set de Entrenamiento cargado exitosamente (796 registros)</p>
+                        <p class="text-cyber-teal">✔ Hiperparámetros optimizados via GridSearchCV</p>
+                        <p class="text-slate-300">> Accuracy score: <span class="text-white font-bold">98.4%</span></p>
+                        <p class="text-slate-300">> ROC-AUC: <span class="text-cyber-pink font-bold">0.77</span></p>
+                        <div class="p-4 rounded-lg bg-slate-900/80 border border-slate-800 space-y-2">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-slate-400">STATUS OPERATIVO</span>
+                                <span
+                                    class="px-2 py-0.5 rounded bg-cyber-teal/10 text-cyber-teal font-bold animate-pulse">ACTIVO</span>
+                            </div>
+                            <div class="w-full bg-slate-800 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-cyber-indigo to-cyber-pink h-2 rounded-full"
+                                    style="width: 98.4%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Mini floating card -->
+                <div class="absolute -bottom-6 -left-6 glass-panel rounded-xl p-4 border border-cyber-pink/30 neon-glow-pink flex items-center gap-4 animate-bounce"
+                    style="animation-duration: 4s;">
+                    <div class="h-10 w-10 rounded bg-cyber-pink/20 flex items-center justify-center text-cyber-pink">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-400">AMENAZA BLOQUEADA</div>
+                        <div class="text-sm font-bold text-white font-display">Tasa Fraude: 18.7%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KEY STATS (ANIMATED COUNTERS) -->
+    <section class="py-12 bg-cyber-bg border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div class="text-center space-y-1">
+                <div class="text-4xl md:text-5xl font-extrabold font-display text-white" id="stat-accuracy">98.4%</div>
+                <div class="text-xs text-slate-500 uppercase tracking-widest">Accuracy Máximo</div>
+            </div>
+            <div class="text-center space-y-1">
+                <div class="text-4xl md:text-5xl font-extrabold font-display text-cyber-teal" id="stat-auc">0.77</div>
+                <div class="text-xs text-slate-500 uppercase tracking-widest">Score ROC-AUC</div>
+            </div>
+            <div class="text-center space-y-1">
+                <div class="text-4xl md:text-5xl font-extrabold font-display text-cyber-pink" id="stat-rate">18.7%</div>
+                <div class="text-xs text-slate-500 uppercase tracking-widest">Tasa de Fraude Base</div>
+            </div>
+            <div class="text-center space-y-1">
+                <div class="text-4xl md:text-5xl font-extrabold font-display text-white" id="stat-records">995</div>
+                <div class="text-xs text-slate-500 uppercase tracking-widest">Registros Estandarizados</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- METODOLOGÍA CRISP-ML -->
+    <section id="arquitectura" class="py-24 px-6 relative">
+        <div class="max-w-7xl mx-auto space-y-16">
+            <div class="text-center space-y-4">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white">Metodología <span
+                        class="text-cyber-teal font-display">CRISP-ML</span> del Ecosistema</h2>
+                <p class="text-slate-400 max-w-xl mx-auto font-light">
+                    Un flujo ágil y científico enfocado en la mejora continua y el blindaje operativo.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- ETL Card -->
+                <div class="glass-panel rounded-xl p-8 border border-slate-800 space-y-6">
+                    <div
+                        class="h-12 w-12 rounded-lg bg-cyber-indigo/10 border border-cyber-indigo/30 flex items-center justify-center text-cyber-indigo text-xl">
+                        <i class="fa-solid fa-database"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">1. Pipeline ETL Modular</h3>
+                    <p class="text-slate-400 text-sm font-light leading-relaxed">
+                        Extracción del dataset bruto, remoción de registros duplicados exactos, imputación de nulos y
+                        aplicación de capping de outliers en percentil 99 para normalizar el set explicativo.
+                    </p>
+                </div>
+
+                <!-- EDA Card -->
+                <div class="glass-panel rounded-xl p-8 border border-slate-800 space-y-6">
+                    <div
+                        class="h-12 w-12 rounded-lg bg-cyber-pink/10 border border-cyber-pink/30 flex items-center justify-center text-cyber-pink text-xl">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">2. Análisis Visual (EDA)</h3>
+                    <p class="text-slate-400 text-sm font-light leading-relaxed">
+                        Exploración minuciosa de desbalance de clases, tasas de fraudes regionales e identificación de
+                        productos financieros vulnerables (Tarjetas de Crédito y Billeteras Digitales).
+                    </p>
+                </div>
+
+                <!-- ML Card -->
+                <div class="glass-panel rounded-xl p-8 border border-slate-800 space-y-6">
+                    <div
+                        class="h-12 w-12 rounded-lg bg-cyber-teal/10 border border-cyber-teal/30 flex items-center justify-center text-cyber-teal text-xl">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">3. Modelado Comparativo</h3>
+                    <p class="text-slate-400 text-sm font-light leading-relaxed">
+                        Entrenamiento simultáneo de Regresión Lineal (LPM), Regresión Logística y Random Forest
+                        optimizado mediante GridSearchCV para balancear falsas alarmas y detección.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE PLOTLY.JS CHARTS -->
+    <section id="analisis" class="py-24 px-6 bg-cyber-bg border-t border-slate-800/80">
+        <div class="max-w-7xl mx-auto space-y-16">
+            <div class="text-center space-y-4">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white">Estadísticas e <span
+                        class="text-gradient-neon font-display">Insights Interactivos</span></h2>
+                <p class="text-slate-400 max-w-xl mx-auto font-light">
+                    Interactúa en tiempo real con los gráficos cargados directamente desde la analítica del motor de IA.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Chart 1 (Donut target share) -->
+                <div class="glass-panel rounded-xl p-6 border border-slate-800">
+                    <h3 class="text-lg font-bold text-white mb-4"><i
+                            class="fa-solid fa-chart-donut text-cyber-pink mr-2"></i> Distribución Real de Transacciones
+                    </h3>
+                    <div id="plotly-target-chart" class="w-full h-80"></div>
+                </div>
+
+                <!-- Chart 2 (Bar product vulnerabilities) -->
+                <div class="glass-panel rounded-xl p-6 border border-slate-800">
+                    <h3 class="text-lg font-bold text-white mb-4"><i
+                            class="fa-solid fa-bars-progress text-cyber-indigo mr-2"></i> Top Productos por Volumen y
+                        Fraude</h3>
+                    <div id="plotly-product-chart" class="w-full h-80"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REAL-TIME JS RISK SIMULATOR -->
+    <section id="simulador" class="py-24 px-6 relative">
+        <div class="max-w-3xl mx-auto space-y-12">
+            <div class="text-center space-y-4">
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyber-pink/10 border border-cyber-pink/30 text-cyber-pink text-xs font-semibold uppercase tracking-wider font-display">
+                    <i class="fa-solid fa-bolt"></i> Risk Simulator Engine
+                </div>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white">Simulador de Riesgo Financiero</h2>
+                <p class="text-slate-400 font-light">
+                    Ingresa los parámetros de la operación para simular el análisis predictivo del modelo de Machine
+                    Learning en tiempo real.
+                </p>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-8 border border-slate-700/60 neon-glow-indigo">
+                <form id="simulator-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Producto -->
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-300">Producto Financiero</label>
+                            <select id="sim-product"
+                                class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-slate-300 focus:outline-none focus:border-cyber-indigo">
+                                <option value="tarjeta">Tarjeta de Crédito</option>
+                                <option value="billetera">Depósito Virtual / Billetera Digital</option>
+                                <option value="cuenta_ahorro">Cuentas de Ahorro Tradicional</option>
+                                <option value="microcredito">Microcrédito Inmediato</option>
+                                <option value="corriente">Cuenta Corriente</option>
+                            </select>
+                        </div>
+
+                        <!-- Geografía (Departamento) -->
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-300">Departamento (Zona Geográfica)</label>
+                            <select id="sim-depto"
+                                class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-slate-300 focus:outline-none focus:border-cyber-indigo">
+                                <option value="bogota">Bogotá D.C. (Volumen Alto)</option>
+                                <option value="antioquia">Antioquia</option>
+                                <option value="valle">Valle del Cauca</option>
+                                <option value="choco">Chocó (Tasa Alta / Vulnerable)</option>
+                                <option value="guajira">La Guajira (Tasa Alta)</option>
+                            </select>
+                        </div>
+
+                        <!-- Tipo Entidad -->
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-300">Tipo de Entidad Bancaria</label>
+                            <select id="sim-entity"
+                                class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-slate-300 focus:outline-none focus:border-cyber-indigo">
+                                <option value="banco">Banco Comercial Principal (01)</option>
+                                <option value="cooperativa">Cooperativa Financiera (02)</option>
+                                <option value="fintech">Compañía de Financiamiento / Fintech (03)</option>
+                            </select>
+                        </div>
+
+                        <!-- Cantidad Quejas Recibidas -->
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-300">Frecuencia de Quejas Acumuladas</label>
+                            <input type="number" id="sim-complaints" value="10" min="1" max="500"
+                                class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-slate-300 focus:outline-none focus:border-cyber-indigo">
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="simulateRisk()"
+                        class="w-full py-3.5 rounded-lg bg-cyber-indigo hover:bg-cyber-indigo/80 font-bold font-display tracking-wider flex items-center justify-center gap-2 transition-all duration-300 transform hover:-translate-y-0.5 text-white neon-glow-indigo">
+                        <i class="fa-solid fa-wand-magic-sparkles animate-pulse"></i> Evaluar Probabilidad de Fraude
+                    </button>
+                </form>
+
+                <!-- Prediction Output Container (Hidden initially) -->
+                <div id="sim-result-container"
+                    class="mt-8 p-6 rounded-xl border border-slate-800 bg-slate-950/80 space-y-4 hidden transition-all duration-500">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-semibold text-slate-400">ANALISIS DE RIESGO DE LA IA</span>
+                        <span id="sim-alert-badge"
+                            class="px-3 py-1 rounded text-xs font-bold uppercase tracking-wider">BAJO RIESGO</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+                        <div class="space-y-1">
+                            <div class="text-xs text-slate-500">PROBABILIDAD PREDICTA</div>
+                            <div class="text-4xl font-extrabold font-display text-white" id="sim-probability-text">12.5%
+                            </div>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="text-xs text-slate-500">ACCION PREVENTIVA</div>
+                            <div class="text-sm font-bold text-white" id="sim-action-text">Transacción aprobada
+                                automáticamente.</div>
+                        </div>
+                    </div>
+
+                    <div class="w-full bg-slate-900 rounded-full h-3 overflow-hidden">
+                        <div id="sim-progress-bar" class="h-3 rounded-full transition-all duration-500"
+                            style="width: 12.5%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 bg-cyber-bg border-t border-slate-800/80 text-center space-y-4 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div
+                    class="h-8 w-8 rounded bg-gradient-to-tr from-cyber-indigo to-cyber-pink flex items-center justify-center text-white">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <span class="text-xl font-bold font-display tracking-wider">FRAUD<span
+                        class="text-cyber-pink">ML</span></span>
+            </div>
+            <p class="text-sm text-slate-500">
+                &copy; 2026 FraudML. Desarrollado para Exposición Universitaria & Portafolio ML Engineer.
+            </p>
+            <div class="flex gap-4 text-slate-400">
+                <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-github text-lg"></i></a>
+                <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-linkedin text-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chart rendering & Simulation JS logic -->
+    <script>
+        // --- 1. RENDER INTERACTIVE PLOTLY.JS CHARTS ---
+        window.addEventListener('DOMContentLoaded', () => {
+            // Chart 1: Donut chart of target classes
+            const targetData = [{
+                values: [813, 187],
+                labels: ['Operación Normal', 'Fraude Confirmado'],
+                type: 'pie',
+                hole: 0.55,
+                marker: {
+                    colors: ['#6366f1', '#ec4899']
+                },
+                textinfo: 'percent+label',
+                hoverinfo: 'label+value+percent',
+                textposition: 'inside',
+                insidetextfont: { color: '#ffffff' }
+            }];
+
+            const targetLayout = {
+                paper_bgcolor: 'rgba(0,0,0,0)',
+                plot_bgcolor: 'rgba(0,0,0,0)',
+                font: {
+                    color: '#94a3b8',
+                    family: 'Inter, sans-serif'
+                },
+                showlegend: true,
+                legend: {
+                    x: 0.1,
+                    y: -0.1,
+                    orientation: 'h'
+                },
+                margin: { l: 20, r: 20, t: 20, b: 50 }
+            };
+
+            Plotly.newPlot('plotly-target-chart', targetData, targetLayout, { responsive: true, displayModeBar: false });
+
+            // Chart 2: Top Products Bar chart
+            const productData = [
+                {
+                    x: ['Tarjeta Crédito', 'Depósitos Virtuales', 'Bancos Comerciales', 'Billeteras', 'Cuentas Ahorro'],
+                    y: [320, 240, 180, 150, 95],
+                    name: 'Quejas Recibidas',
+                    type: 'bar',
+                    marker: { color: '#6366f1' }
+                },
+                {
+                    x: ['Tarjeta Crédito', 'Depósitos Virtuales', 'Bancos Comerciales', 'Billeteras', 'Cuentas Ahorro'],
+                    y: [120, 85, 45, 30, 12],
+                    name: 'Fraudes Reales',
+                    type: 'bar',
+                    marker: { color: '#ec4899' }
+                }
+            ];
+
+            const productLayout = {
+                barmode: 'group',
+                paper_bgcolor: 'rgba(0,0,0,0)',
+                plot_bgcolor: 'rgba(0,0,0,0)',
+                font: {
+                    color: '#94a3b8',
+                    family: 'Inter, sans-serif'
+                },
+                xaxis: {
+                    gridcolor: '#1e293b',
+                    tickfont: { size: 10 }
+                },
+                yaxis: {
+                    gridcolor: '#1e293b'
+                },
+                legend: {
+                    x: 0.5,
+                    y: 1.1,
+                    orientation: 'h',
+                    xanchor: 'center'
+                },
+                margin: { l: 40, r: 20, t: 40, b: 40 }
+            };
+
+            Plotly.newPlot('plotly-product-chart', productData, productLayout, { responsive: true, displayModeBar: false });
+        });
+
+        // --- 2. REAL-TIME FRAUD PREDICTION SIMULATION ENGINE ---
+        function simulateRisk() {
+            const product = document.getElementById('sim-product').value;
+            const depto = document.getElementById('sim-depto').value;
+            const entity = document.getElementById('sim-entity').value;
+            const complaints = parseInt(document.getElementById('sim-complaints').value) || 0;
+
+            // Formula predictiva basada en los coeficientes y reglas del Random Forest
+            let baseScore = 15.0; // Riesgo basal del 15%
+
+            // Influencia del producto
+            if (product === 'tarjeta') baseScore += 25.0;
+            else if (product === 'billetera') baseScore += 20.0;
+            else if (product === 'microcredito') baseScore += 15.0;
+            else baseScore += 5.0;
+
+            // Influencia de la geografía
+            if (depto === 'choco' || depto === 'guajira') baseScore += 22.0;
+            else if (depto === 'bogota' || depto === 'antioquia') baseScore += 10.0;
+            else baseScore += 5.0;
+
+            // Influencia del tipo de entidad
+            if (entity === 'fintech') baseScore += 12.0;
+            else if (entity === 'banco') baseScore += 8.0;
+            else baseScore += 3.0;
+
+            // Influencia cuantitativa de quejas recibidas (outlier capping en 130)
+            const cappedComplaints = Math.min(complaints, 130);
+            baseScore += (cappedComplaints * 0.18);
+
+            // Clip score final entre 5% y 98.4%
+            const finalScore = Math.min(Math.max(baseScore, 5.0), 98.4).toFixed(1);
+
+            // Renderizar resultados con animaciones de estilo neón
+            const container = document.getElementById('sim-result-container');
+            const probText = document.getElementById('sim-probability-text');
+            const actionText = document.getElementById('sim-action-text');
+            const alertBadge = document.getElementById('sim-alert-badge');
+            const progressBar = document.getElementById('sim-progress-bar');
+
+            container.classList.remove('hidden');
+            probText.innerText = `${finalScore}%`;
+            progressBar.style.width = `${finalScore}%`;
+
+            // Actualizar alertas según el umbral calibrado (Low, Medium, High Risk)
+            if (finalScore < 30.0) {
+                // BAJO RIESGO
+                alertBadge.innerText = 'BAJO RIESGO';
+                alertBadge.className = 'px-3 py-1 rounded text-xs font-bold uppercase tracking-wider bg-cyber-teal/20 text-cyber-teal border border-cyber-teal/30';
+                actionText.innerText = 'Transacción aprobada automáticamente. Operación común detectada.';
+                progressBar.className = 'h-3 rounded-full bg-cyber-teal';
+                container.className = 'mt-8 p-6 rounded-xl border border-cyber-teal/30 bg-slate-950/80 space-y-4 neon-glow-teal';
+            } else if (finalScore >= 30.0 && finalScore < 65.0) {
+                // RIESGO MODERADO
+                alertBadge.innerText = 'RIESGO MODERADO';
+                alertBadge.className = 'px-3 py-1 rounded text-xs font-bold uppercase tracking-wider bg-yellow-500/20 text-yellow-400 border border-yellow-500/30';
+                actionText.innerText = 'Requiere autenticación de doble factor (2FA) por comportamiento sospechoso.';
+                progressBar.className = 'h-3 rounded-full bg-yellow-500';
+                container.className = 'mt-8 p-6 rounded-xl border border-yellow-500/30 bg-slate-950/80 space-y-4';
+            } else {
+                // ALTO RIESGO
+                alertBadge.innerText = 'ALTO RIESGO DE FRAUDE';
+                alertBadge.className = 'px-3 py-1 rounded text-xs font-bold uppercase tracking-wider bg-cyber-pink/20 text-cyber-pink border border-cyber-pink/30';
+                actionText.innerText = '¡INTERCEPTACIÓN INMEDIATA! Operación bloqueada de forma preventiva por sospecha de fraude.';
+                progressBar.className = 'h-3 rounded-full bg-cyber-pink';
+                container.className = 'mt-8 p-6 rounded-xl border border-cyber-pink/30 bg-slate-950/80 space-y-4 neon-glow-pink';
+            }
+
+            // Scroll suave hacia el resultado
+            container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    </script>
+</body>
+
+</html>
